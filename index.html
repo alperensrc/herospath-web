@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Hero's Path 3D</title>
-<link rel="icon" href="TemplateData/favicon.ico">
+<link rel="icon" href="TemplateData/favicon.png"><link rel="apple-touch-icon" href="TemplateData/favicon.png">
 <style>
 /* VOICE: oyunun kendisi, tam ekran
 IDEA: karanlık orman gecesi, ortada parlayan Şafak Kristali, altın çubuk
@@ -26,14 +26,13 @@ html,body{margin:0;height:100%;background:#04070a;overflow:hidden;touch-action:n
 #fill{height:100%;width:0;background:linear-gradient(90deg,#9a6a1c,#f5cf6a,#fff1b8);box-shadow:0 0 12px #f2c55a;transition:width .25s}
 #pct{font:14px Philosopher,Georgia,serif;color:#e8d49a}
 #msg{font:14px Philosopher,system-ui,sans-serif;color:#9fb0a4;max-width:420px;min-height:40px;line-height:1.4}
+#logo{width:min(64vw,300px);height:auto;display:block;margin:0 auto 6px;filter:drop-shadow(0 6px 24px rgba(80,160,255,.35));animation:lg 3s ease-in-out infinite}@keyframes lg{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 </style>
 </head>
 <body>
 <canvas id="c" tabindex="-1"></canvas>
 <div id="load">
-<svg id="gem" viewBox="0 0 74 110"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fdff"/><stop offset=".5" stop-color="#7fdcf5"/><stop offset="1" stop-color="#2d7fa8"/></linearGradient></defs>
-<polygon points="37,2 70,38 37,108 4,38" fill="url(#g1)"/><polygon points="37,2 52,38 37,108 22,38" fill="#ffffff" opacity=".28"/><polyline points="4,38 70,38" stroke="#ffffff" stroke-opacity=".5" fill="none"/></svg>
-<div id="t">HERO'S PATH</div><div id="st">Şafak Kristali'nin peşinde</div>
+<img id="logo" src="TemplateData/hp_logo.png?v=1" alt="Hero's Path"><div id="st">Şafak Kristali'nin peşinde</div>
 <div id="bar"><div id="fill"></div></div><div id="pct">%0</div><div id="msg">İlk açılış biraz sürebilir.</div></div>
 <script>
 {
@@ -41,11 +40,11 @@ const canvas=document.getElementById('c'),msg=document.getElementById('msg');
 const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 // üstten (dikey) deneme modu: bilgisayarda tuval telefon gibi dik olur
 if(/view=top/.test(location.search)&&!mob)canvas.classList.add('tall');
-const config={dataUrl:'Build/Web.data.unityweb?v=28',frameworkUrl:'Build/Web.framework.js.unityweb?v=28',codeUrl:'Build/Web.wasm.unityweb?v=28',streamingAssetsUrl:'StreamingAssets',companyName:'HerosPath',productName:"Hero's Path",productVersion:'0.4.0',
+const config={dataUrl:'Build/Web.data.unityweb?v=29',frameworkUrl:'Build/Web.framework.js.unityweb?v=29',codeUrl:'Build/Web.wasm.unityweb?v=29',streamingAssetsUrl:'StreamingAssets',companyName:'HerosPath',productName:"Hero's Path",productVersion:'1.0.0',
   showBanner:(m,t)=>{if(t==='error'){msg.textContent='Hata: '+m;document.getElementById('load').style.display='flex'}}};
 config.devicePixelRatio=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)?Math.min(2,window.devicePixelRatio||1):Math.min(1.5,window.devicePixelRatio||1);
 const tips=['İpucu: Yağmacılar yaklaşınca kahramanın kendiliğinden saldırır, sen yeteneklere odaklan.','İpucu: Ayarlardan dikey ya da yatay oynamayı seçebilirsin.','İpucu: Her 20 bölümde yeni bir bölgeye geçersin.','İpucu: Kampta marketçiden güçlü eşyalar alabilirsin.','İpucu: Sandıklardan çıkan destansı eşyaları kaçırma!'];let ti=0;const tipT=setInterval(()=>{msg.textContent=tips[ti++%tips.length]},3200);
-const s=document.createElement('script');s.src='Build/Web.loader.js?v=28';
+const s=document.createElement('script');s.src='Build/Web.loader.js?v=29';
 s.onerror=()=>{msg.textContent='Oyun dosyası yüklenemedi. Sayfayı yenile.'};
 s.onload=()=>{createUnityInstance(canvas,config,p=>{document.getElementById('fill').style.width=Math.round(p*100)+'%';document.getElementById('pct').textContent='%'+Math.round(p*100)})
   .then(()=>{clearInterval(tipT);const l=document.getElementById('load');l.classList.add('gone');setTimeout(()=>l.style.display='none',700)})
