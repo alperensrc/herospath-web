@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Hero's Path 2 (deneme)</title>
+<link rel="icon" href="../TemplateData/favicon.png"><link rel="apple-touch-icon" href="../TemplateData/favicon.png">
+<style>
+/* VOICE: oyunun kendisi, tam ekran
+IDEA: karanlık orman gecesi, ortada parlayan Şafak Kristali, altın çubuk
+COLOUR and TYPE: gece yeşili-siyah, altın; Cinzel başlık, Philosopher metin
+LAYOUT: tuval tüm ekranı kaplar, yükleme ortada */
+@font-face{font-family:Cinzel;src:url(../TemplateData/fonts/Cinzel.ttf) format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:Philosopher;src:url(../TemplateData/fonts/Philosopher-Regular.ttf) format('truetype');font-display:swap}
+html,body{margin:0;height:100%;background:#04070a;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;background:#04070a}
+#c.tall{left:50%;right:auto;width:min(100vw,56.25vh);transform:translateX(-50%)}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;
+  background:radial-gradient(ellipse at 50% 42%,#173a35 0%,#0b1c1b 38%,#04070a 78%);transition:opacity .6s}
+#load.gone{opacity:0;pointer-events:none}
+#gem{width:74px;height:110px;filter:drop-shadow(0 0 18px #7fe8ff) drop-shadow(0 0 40px #3fb6d8);animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+#t{font:900 clamp(30px,7vw,54px) Cinzel,Georgia,serif;letter-spacing:.08em;color:#f2c55a;text-shadow:0 2px 0 #5a3a10,0 0 24px rgba(242,197,90,.35);margin-top:6px}
+#st{font:16px Philosopher,Georgia,serif;color:#cdbf98;letter-spacing:.04em;margin-top:-8px}
+#bar{width:min(340px,72vw);height:10px;border-radius:6px;background:#0d1514;border:1px solid #8a6a2e;box-shadow:0 0 12px rgba(0,0,0,.6) inset;overflow:hidden;margin-top:14px}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#9a6a1c,#f5cf6a,#fff1b8);box-shadow:0 0 12px #f2c55a;transition:width .25s}
+#pct{font:14px Philosopher,Georgia,serif;color:#e8d49a}
+#msg{font:14px Philosopher,system-ui,sans-serif;color:#9fb0a4;max-width:420px;min-height:40px;line-height:1.4}
+#logo{width:min(64vw,300px);height:auto;display:block;margin:0 auto 6px;filter:drop-shadow(0 6px 24px rgba(80,160,255,.35));animation:lg 3s ease-in-out infinite}@keyframes lg{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div id="load">
+<img id="logo" src="../TemplateData/hp_logo.png?v=1" alt="Hero's Path"><div id="st">Hero's Path 2 · deneme sürümü</div>
+<div id="bar"><div id="fill"></div></div><div id="pct">%0</div><div id="msg">İlk açılış biraz sürebilir.</div></div>
+<script>
+{
+const canvas=document.getElementById('c'),msg=document.getElementById('msg');
+const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+// üstten (dikey) deneme modu: bilgisayarda tuval telefon gibi dik olur
+if(/view=top/.test(location.search)&&!mob)canvas.classList.add('tall');
+const config={dataUrl:'Build/Web.data.unityweb?v=1',frameworkUrl:'Build/Web.framework.js.unityweb?v=1',codeUrl:'Build/Web.wasm.unityweb?v=1',streamingAssetsUrl:'../StreamingAssets',companyName:'HerosPath',productName:"Hero's Path 2",productVersion:'1.0.0',
+  showBanner:(m,t)=>{if(t==='error'){msg.textContent='Hata: '+m;document.getElementById('load').style.display='flex'}}};
+config.devicePixelRatio=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)?Math.min(2,window.devicePixelRatio||1):Math.min(1.5,window.devicePixelRatio||1);
+const tips=['İpucu: Yağmacılar yaklaşınca kahramanın kendiliğinden saldırır, sen yeteneklere odaklan.','İpucu: Ayarlardan dikey ya da yatay oynamayı seçebilirsin.','İpucu: Her 20 bölümde yeni bir bölgeye geçersin.','İpucu: Kampta marketçiden güçlü eşyalar alabilirsin.','İpucu: Sandıklardan çıkan destansı eşyaları kaçırma!'];let ti=0;const tipT=setInterval(()=>{msg.textContent=tips[ti++%tips.length]},3200);
+const s=document.createElement('script');s.src='Build/Web.loader.js?v=1';
+s.onerror=()=>{msg.textContent='Oyun dosyası yüklenemedi. Sayfayı yenile.'};
+s.onload=()=>{createUnityInstance(canvas,config,p=>{document.getElementById('fill').style.width=Math.round(p*100)+'%';document.getElementById('pct').textContent='%'+Math.round(p*100)})
+  .then(()=>{clearInterval(tipT);const l=document.getElementById('load');l.classList.add('gone');setTimeout(()=>l.style.display='none',700)})
+  .catch(e=>{msg.textContent='Oyun başlatılamadı: '+e})};
+document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
