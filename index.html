@@ -40,11 +40,11 @@ const canvas=document.getElementById('c'),msg=document.getElementById('msg');
 const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 // üstten (dikey) deneme modu: bilgisayarda tuval telefon gibi dik olur
 if(/view=top/.test(location.search)&&!mob)canvas.classList.add('tall');
-const config={dataUrl:'Build/Web.data.unityweb?v=37',frameworkUrl:'Build/Web.framework.js.unityweb?v=37',codeUrl:'Build/Web.wasm.unityweb?v=37',streamingAssetsUrl:'StreamingAssets',companyName:'HerosPath',productName:"Hero's Path",productVersion:'1.0.0',
+const config={dataUrl:'Build/v38/Web.data.unityweb?v=38',frameworkUrl:'Build/v38/Web.framework.js.unityweb?v=38',codeUrl:'Build/v38/Web.wasm.unityweb?v=38',streamingAssetsUrl:'StreamingAssets',companyName:'HerosPath',productName:"Hero's Path",productVersion:'1.0.0',
   showBanner:(m,t)=>{if(t==='error'){msg.textContent='Hata: '+m;document.getElementById('load').style.display='flex'}}};
 config.devicePixelRatio=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)?Math.min(2,window.devicePixelRatio||1):Math.min(1.5,window.devicePixelRatio||1);
 const tips=['İpucu: Yağmacılar yaklaşınca kahramanın kendiliğinden saldırır, sen yeteneklere odaklan.','İpucu: Ayarlardan dikey ya da yatay oynamayı seçebilirsin.','İpucu: Her 20 bölümde yeni bir bölgeye geçersin.','İpucu: Kampta marketçiden güçlü eşyalar alabilirsin.','İpucu: Sandıklardan çıkan destansı eşyaları kaçırma!'];let ti=0;const tipT=setInterval(()=>{msg.textContent=tips[ti++%tips.length]},3200);
-const s=document.createElement('script');s.src='Build/Web.loader.js?v=37';
+const s=document.createElement('script');s.src='Build/v38/Web.loader.js?v=38';
 s.onerror=()=>{msg.textContent='Oyun dosyası yüklenemedi. Sayfayı yenile.'};
 s.onload=()=>{createUnityInstance(canvas,config,p=>{document.getElementById('fill').style.width=Math.round(p*100)+'%';document.getElementById('pct').textContent='%'+Math.round(p*100)})
   .then(()=>{clearInterval(tipT);const l=document.getElementById('load');l.classList.add('gone');setTimeout(()=>l.style.display='none',700)})
